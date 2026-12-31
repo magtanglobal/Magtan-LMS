@@ -1,11 +1,8 @@
-import * as dns from 'node:dns';
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
-  dns.setServers(['8.8.8.8', '8.8.4.4']);
-
   const app = await NestFactory.create(AppModule);
 
   app.setGlobalPrefix('api');
